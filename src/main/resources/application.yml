@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: ms-axonios-identity-access
+  datasource:
+    url: jdbc:h2:mem:identity_access;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+    open-in-view: false
+
+server:
+  servlet:
+    context-path: /api/v1
+  port: 8080
+
+# JWT
+app:
+  jwt:
+    secret: ${JWT_SECRET:AxoniosIdentityAccessSecretKeyForSigningTokensMinimum256Bits}
+    access-token-validity: 900
+    refresh-token-validity: 604800
+  tenant-header: X-Tenant-Id
+  upload-dir: ${java.io.tmpdir}/axonios-uploads
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    db:
+      enabled: true
+
+# Logging (estruturado via logback-spring.xml)
+logging:
+  level:
+    root: INFO
+    ai.axonios: DEBUG
+    org.springframework.security: INFO
